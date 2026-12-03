@@ -268,7 +268,7 @@ details ul { padding-left: 18px; margin: 6px 0; }
           <li>Each reported satellite rides alongside one planned slot of its plane, so the gap between the coloured square and the grey box is only the difference in altitude and inclination.</li>
           <li>The tolerance box is the cross-section across the direction of travel: radially from notified − limit to notified + limit altitude, sideways by ±Δi. Apogee and perigee limits are applied separately, so elliptical orbits get a box that changes along the orbit.</li>
           <li>For the 2,000 km threshold the stricter inclination limit is used only if both notified apogee and perigee are at or below 2,000 km; the resolution's wording does not settle this case.</li>
-          <li>Satellites move eastward for inclinations below 90° (counter-clockwise seen from above the <b>N</b> pole). Most constellations here are near-polar, so they look like they travel north–south. The Earth is drawn without its rotation.</li>
+          <li>Satellites move eastward for inclinations below 90° (counter-clockwise when seen from above the North Pole). Most constellations here are near-polar, so they look like they travel north–south. The Earth is drawn without its rotation.</li>
         </ul>
         <p class="small muted">Sources: <a href="https://www.itu.int/en/ITU-R/space/Pages/res8main.aspx" target="_blank" rel="noopener">ITU Resolution 8 (WRC-23)</a> · <a href="https://www.itu.int/net/ITU-R/space/res35/index.html" target="_blank" rel="noopener">Res 35 Space Network List</a> · data built <span id="builtDate"></span>.</p>
       </details>
@@ -489,14 +489,6 @@ const borderMat = new THREE.LineBasicMaterial({ color: 0xb3b3b3 });
   for (let lon = 0; lon < 360; lon += 10) for (let lat = -90; lat < 90; lat += 3) pts.push(...v(lat, lon), ...v(lat + 3, lon));
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
   earth.add(new THREE.LineSegments(g, gratMat));
-  const axis = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -RE * U * 1.25, 0), new THREE.Vector3(0, RE * U * 1.25, 0)]);
-  earth.add(new THREE.Line(axis, gratMat));
-  // "N" at the north pole, so the direction of travel can be read (prograde = counter-clockwise seen from here)
-  const cv = document.createElement('canvas'); cv.width = cv.height = 64;
-  const g2 = cv.getContext('2d'); g2.fillStyle = '#6b6b6b'; g2.font = '700 44px Roboto, Arial, sans-serif';
-  g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText('N', 32, 34);
-  const nLabel = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true }));
-  nLabel.position.set(0, RE * U * 1.36, 0); nLabel.scale.setScalar(0.9); earth.add(nLabel);
 }
 (async () => {   // coastlines + country borders (Natural Earth 1:50m via world-atlas); the globe works without them
   try {
